@@ -105,3 +105,53 @@ CancelTask
 
 
 
+
+Task
+ +
+ScheduleStrategy
+        ↓
+TaskSchedulerService
+        ↓
+ScheduledTask
+        ↓
+Repository
+        ↓
+DelayQueue
+        ↓
+Dispatcher
+        ↓
+Worker Pool
+        ↓
+Execution
+        ↓
+Repository update
+
+
+
+                    FUTURE TASKS
+                         |
+                         v
+                    DelayQueue
+                         |
+              scheduled time reached
+                         |
+                         v
+                  Dispatcher Thread
+                         |
+                         | workers.submit()
+                         v
+                ThreadPoolExecutor
+                         |
+              +----------+----------+
+              |                     |
+        Worker available?      All workers busy?
+              |                     |
+             YES                   YES
+              |                     |
+              v                     v
+        execute immediately   LinkedBlockingQueue
+                                    |
+                              wait for worker
+                                    |
+                                    v
+                                 execute

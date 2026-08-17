@@ -16,6 +16,22 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicInteger;
 
+
+// Service : Give me a Task and tell me when it should run.
+//  I will manage scheduling, execution, cancellation, status, workers, etc
+// scheduler.schedule(task, strategy);
+
+// Services given by it
+//initialize(...)
+//schedule(...)
+//cancelTask(...)
+//getTaskStatus(...)
+//addWorkers(...)
+//removeWorkers(...)
+//getWorkerCount(...)
+//getActiveWorkerCount(...)
+//shutdown(...)
+
 public class TaskSchedulerService {
 
     private static final int MIN_WORKERS = 1;
