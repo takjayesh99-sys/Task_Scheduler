@@ -52,9 +52,55 @@ taskStatus as Enum Class
 nextExcutionTime
 lastExecutionTime
 taskStrategy
-SequenceNumber
+SequenceNumber, suppose we have less worker, then we can assign the sequence Number and highestPriority
+
+// Priorty Enum class can be created and compareTo. logic can be changed 
 
 compareTo() Method, There should be an order which should be executed first
+
+There should be priority to get executed
+
+Task Status
+
+Completed, Running, Failed, Pending, Cancelled
+
+ScheduleStrategy 
+
+LocalDateTime 
+GetnextExcutiionTime(lastExecutionTime)
+
+
+OneTimeSechudilingStartegy(Time)
+RecurringSechudingStrategy(Duration)
+
+
+===================
+TaskReposittory
+
+Save
+findId()
+FindStatusByid()
+
+
+===================
+
+Imp : TaskSechudlerService
+
+delayQueue // PriorityQueue
+taskRepository
+Workers
+dispatcherThread
+Running
+
+
+Methods
+Initialize()
+addWorker
+RemoveWorker
+SechuduleTask
+CancelTask
+
+
 
 
 
